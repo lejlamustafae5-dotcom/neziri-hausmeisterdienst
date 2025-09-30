@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neziri Hausmeisterdienst</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Open+Sans&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Slider -->
+  <section class="hero-slider">
+    <div class="slide active" style="background-image: url('nez1.jpeg.jpeg');">
+      <div class="overlay-text">
+        <h1>Neziri Hausmeisterdienst</h1>
+        <p>Ihr Experte für Heizung & Sanitär</p>
+      </div>
+    </div>
+    <div class="slide" style="background-image: url('nez2.jpeg.jpeg');">
+      <div class="overlay-text">
+        <h1>Technischer Service aus einer Hand</h1>
+        <p>Zuverlässig – Kompetent – Regional</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services">
+    <h2>Unsere Dienstleistungen</h2>
+    <div class="service-item">
+      <h3>Sanitär</h3>
+      <p>Installation, Wartung und Reparatur von Sanitäranlagen aller Art – von Wasserleitungen bis zu Armaturen.</p>
+    </div>
+    <div class="service-item">
+      <h3>Heizung</h3>
+      <p>Fachgerechte Installation und Wartung von Heizungsanlagen – effizient und zuverlässig.</p>
+    </div>
+    <div class="service-item">
+      <h3>Notdienst</h3>
+      <p>24/7 Notfallservice bei technischen Problemen – wir sind immer für Sie da!</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2>Kontaktieren Sie uns</h2>
+    <p><strong>Inhaber:</strong> Xhelal Neziri</p>
+    <p><strong>Adresse:</strong> Vordere Bergstraße 14, 89428 Syrgenstein, Deutschland</p>
+    <p><strong>Telefon:</strong> <a href="tel:+4915221440590">+49 1522 1440590</a></p>
+    <p><strong>E-Mail:</strong> <a href="mailto:info@neziri-hausmeisterdienst.de">info@neziri-hausmeisterdienst.de</a></p>
+
+    <!-- Kontaktformular -->
+    <form id="contactForm">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" placeholder="Ihr Name" required />
+
+      <label for="email">E-Mail:</label>
+      <input type="email" id="email" name="email" placeholder="Ihre E-Mail-Adresse" required />
+
+      <label for="message">Nachricht:</label>
+      <textarea id="message" name="message" placeholder="Ihre Nachricht" required></textarea>
+
+      <button type="submit">Senden</button>
+    </form>
+
+    <!-- Google Maps Embed -->
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2686.606582234428!2d10.310060015765758!3d48.61020867926357!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4799701aeaf9448f%3A0xe7e0651b372b168b!2sVordere%20Bergstra%C3%9Fe%2014%2C%2089428%20Syrgenstein!5e0!3m2!1sde!2sde!4v1700000000000!5m2!1sde!2sde"
+        width="100%"
+        height="300"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </section>
+
+  <script>
+    let slideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlides() {
+      slides.forEach(slide => slide.classList.remove('active'));
+      slideIndex = (slideIndex + 1) % slides.length;
+      slides[slideIndex].classList.add('active');
+      setTimeout(showSlides, 5000);
+    }
+
+    window.onload = () => {
+      setTimeout(showSlides, 5000);
+    };
+
+    // Kontaktformular – einfaches Feedback
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('Danke für Ihre Nachricht! Wir melden uns bald bei Ihnen.');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
